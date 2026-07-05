@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zia Digital Agency — YouTube SEO Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0F1115;
+    --surface:#171A21;
+    --surface-2:#1E222B;
+    --line: rgba(236,237,239,0.08);
+    --text:#ECEDEF;
+    --muted:#8B92A1;
+    --amber:#FFB020;
+    --amber-dim: rgba(255,176,32,0.14);
+    --teal:#2DD4BF;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{ background:var(--bg); color:var(--text); font-family:var(--body); line-height:1.6; }
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3{ font-family:var(--display); font-weight:600; letter-spacing:-0.01em; }
+  .eyebrow{
+    font-family:var(--mono); text-transform:uppercase; font-size:0.72rem;
+    letter-spacing:0.14em; color:var(--amber); display:flex; align-items:center; gap:10px; margin-bottom:12px;
+  }
+  .eyebrow::before{content:''; width:20px; height:1px; background:var(--amber);}
+  section{ padding:64px 0; }
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:100; background:rgba(15,17,21,0.85);
+    backdrop-filter:blur(12px); border-bottom:1px solid var(--line);
+  }
+  nav.wrap{ display:flex; align-items:center; justify-content:space-between; height:70px; }
+  .logo{ font-family:var(--display); font-weight:700; font-size:1.05rem; display:flex; align-items:center; gap:10px; }
+  .logo .mark{
+    width:28px; height:28px; border-radius:7px; background:linear-gradient(135deg, var(--amber), #ff7a45);
+    display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-weight:700; color:#171200; font-size:0.8rem;
+  }
+  .nav-links{ display:flex; gap:30px; }
+  .nav-links a{ font-size:0.9rem; color:var(--muted); transition:color .2s; }
+  .nav-links a:hover{ color:var(--text); }
+  .burger{ display:none; background:none; border:none; color:var(--text); font-size:1.3rem; cursor:pointer; }
+  @media (max-width:720px){
+    .nav-links{
+      position:absolute; top:70px; left:0; right:0; background:var(--surface);
+      flex-direction:column; padding:16px 24px; gap:16px; border-bottom:1px solid var(--line); display:none;
+    }
+    .nav-links.open{ display:flex; }
+    .burger{ display:block; }
+  }
+
+  /* GENERATOR (top section) */
+  .generator{ padding-top:56px; }
+  .gen-head{ text-align:center; max-width:600px; margin:0 auto 36px; }
+  .gen-head h1{ font-size:clamp(1.7rem,3.6vw,2.3rem); margin-bottom:12px; }
+  .gen-head p{ color:var(--muted); font-size:0.98rem; }
+  .gen-box{ background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:30px; max-width:820px; margin:0 auto; }
+  .gen-input-row{ display:flex; gap:10px; flex-wrap:wrap; }
+  .gen-input-row input{
+    flex:1; min-width:220px; background:var(--bg); border:1px solid var(--line); color:var(--text);
+    padding:14px 16px; border-radius:10px; font-family:var(--body); font-size:0.95rem;
+  }
+  .gen-input-row input:focus{ outline:2px solid var(--amber); outline-offset:1px; }
+  .gen-input-row button{
+    font-family:var(--mono); font-weight:600; font-size:0.86rem; padding:14px 24px; border-radius:10px;
+    border:none; background:var(--amber); color:#171200; cursor:pointer;
+  }
+  .gen-results{ margin-top:26px; display:none; }
+  .gen-results.show{ display:block; }
+  .gen-block{ margin-bottom:22px; }
+  .gen-block h4{
+    font-family:var(--mono); text-transform:uppercase; font-size:0.72rem; letter-spacing:0.1em; color:var(--teal);
+    margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;
+  }
+  .copy-btn{
+    font-family:var(--mono); font-size:0.66rem; color:var(--muted); background:transparent; border:1px solid var(--line);
+    padding:4px 9px; border-radius:6px; cursor:pointer; text-transform:none; letter-spacing:0;
+  }
+  .copy-btn:hover{ border-color:var(--amber); color:var(--amber); }
+  .title-list{ display:flex; flex-direction:column; gap:7px; }
+  .title-list li{ background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:11px 13px; font-size:0.9rem; display:flex; gap:10px; }
+  .title-list li .idx{ color:var(--amber); font-family:var(--mono); font-size:0.8rem; flex-shrink:0; }
+  .desc-box{ background:var(--surface-2); border:1px solid var(--line); border-radius:8px; padding:15px; font-size:0.9rem; white-space:pre-line; }
+  .tag-cloud{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag-cloud span{ font-family:var(--mono); font-size:0.76rem; background:var(--amber-dim); color:var(--amber); padding:6px 11px; border-radius:999px; border:1px solid rgba(255,176,32,0.25); }
+  .keyword-cloud span{ font-family:var(--mono); font-size:0.76rem; background:rgba(45,212,191,0.1); color:var(--teal); padding:6px 11px; border-radius:999px; border:1px solid rgba(45,212,191,0.25); display:inline-block; margin:3px 5px 0 0; }
+  .thumb-idea{
+    background:var(--surface-2); border:1px dashed var(--line); border-radius:8px; padding:16px; font-size:0.85rem; color:var(--muted);
+    font-family:var(--mono); white-space:pre-line; line-height:1.8;
+  }
+  .thumb-idea b{ color:var(--teal); font-weight:600; }
+
+  /* SERVICES (simple) */
+  .services-list{ display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:30px; }
+  @media (max-width:720px){ .services-list{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:480px){ .services-list{ grid-template-columns:1fr; } }
+  .service-item{ background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .service-item h3{ font-size:1rem; margin-bottom:6px; }
+  .service-item p{ color:var(--muted); font-size:0.86rem; }
+
+  /* CONTACT */
+  .contact-box{ text-align:center; background:var(--surface); border:1px solid var(--line); border-radius:18px; padding:44px 24px; }
+  .contact-box h2{ font-size:clamp(1.4rem,3vw,1.8rem); margin-bottom:10px; }
+  .contact-box p{ color:var(--muted); margin-bottom:20px; }
+  .btn{ font-family:var(--mono); font-size:0.85rem; font-weight:500; padding:12px 22px; border-radius:999px; display:inline-flex; align-items:center; gap:8px; background:var(--amber); color:#171200; }
+
+  /* FOOTER */
+  footer{ border-top:1px solid var(--line); padding:28px 0; text-align:center; color:var(--muted); font-size:0.8rem; font-family:var(--mono); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="mark">Z</span>ZIA DIGITAL AGENCY</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#generator">SEO Generator</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="burger" id="burgerBtn" aria-label="Toggle menu">☰</button>
+  </nav>
+</header>
+
+<section class="generator" id="generator">
+  <div class="wrap">
+    <div class="gen-head">
+      <div class="eyebrow" style="justify-content:center;">Free Tool</div>
+      <h1>YouTube SEO Generator</h1>
+      <p>Type your video topic. Get 10 titles, a description, hashtags, keywords, and a thumbnail prompt — instantly.</p>
+    </div>
+    <div class="gen-box">
+      <div class="gen-input-row">
+        <input type="text" id="topicInput" placeholder="e.g. iPhone photography tips" />
+        <button id="generateBtn" type="button">Generate</button>
+      </div>
+
+      <div class="gen-results" id="genResults">
+        <div class="gen-block">
+          <h4>10 Titles <button class="copy-btn" data-target="titlesOut">Copy all</button></h4>
+          <ul class="title-list" id="titlesOut"></ul>
+        </div>
+        <div class="gen-block">
+          <h4>Description <button class="copy-btn" data-target="descOut">Copy</button></h4>
+          <div class="desc-box" id="descOut"></div>
+        </div>
+        <div class="gen-block">
+          <h4>Hashtags <button class="copy-btn" data-target="hashOut">Copy</button></h4>
+          <div class="tag-cloud" id="hashOut"></div>
+        </div>
+        <div class="gen-block">
+          <h4>SEO Keywords <button class="copy-btn" data-target="keyOut">Copy</button></h4>
+          <div class="keyword-cloud" id="keyOut"></div>
+        </div>
+        <div class="gen-block">
+          <h4>Thumbnail Prompt <button class="copy-btn" data-target="thumbOut">Copy</button></h4>
+          <div class="thumb-idea" id="thumbOut"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow">What we do</div>
+    <h2 style="font-size:clamp(1.4rem,2.8vw,1.8rem);">Services</h2>
+    <div class="services-list">
+      <div class="service-item"><h3>YouTube SEO</h3><p>Keyword research and optimization.</p></div>
+      <div class="service-item"><h3>Channel Strategy</h3><p>Content planning that compounds.</p></div>
+      <div class="service-item"><h3>Thumbnail Design</h3><p>Click-worthy thumbnails.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>Ready to grow your channel?</h2>
+      <p>Get in touch and let's talk about your next video.</p>
+      <a href="mailto:hello@ziadigitalagency.com" class="btn">Contact Us</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Zia Digital Agency
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const burgerBtn = document.getElementById('burgerBtn');
+  const navLinks = document.getElementById('navLinks');
+  burgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ---------- YouTube SEO Generator ----------
+  const titleTemplates = [
+    "The Ultimate Guide to {t} (Watch Before You Start)",
+    "{t}: 10 Things Nobody Tells You",
+    "I Tried {t} for 30 Days — Here's What Happened",
+    "How to {t} Like a Pro in 2026",
+    "{t} Explained in 5 Minutes",
+    "Top 5 Mistakes Beginners Make with {t}",
+    "{t} — Everything You Need to Know",
+    "Why {t} Is Blowing Up Right Now",
+    "The Truth About {t} Nobody Talks About",
+    "{t}: Step-by-Step Tutorial for 2026",
+    "Is {t} Worth It? My Honest Review",
+    "{t} Secrets the Pros Don't Share"
+  ];
+
+  const hashtagBank = ["#youtube","#youtubevideo","#viral","#trending","#tutorial","#howto","#tips","#2026","#contentcreator","#youtuber","#growth","#explore"];
+
+  const thumbExpressions = ["shocked", "excited", "curious / intrigued", "confident smirk", "surprised, mouth open"];
+  const thumbActions = ["pointing directly at camera", "holding the main object up to camera", "hands open in a 'wow' gesture", "arms crossed, confident stance", "leaning into frame close-up"];
+  const thumbBackgrounds = ["dark cinematic gradient with soft glow", "bold solid color with subtle vignette", "blurred real-world setting related to the topic", "studio backdrop with rim lighting"];
+  const thumbPalettes = ["dark background + amber/yellow accent", "dark background + red accent", "deep blue + white accent", "black + neon green accent"];
+  const thumbTextOverlays = ["DO THIS NOW", "YOU'RE DOING IT WRONG", "WATCH BEFORE YOU START", "THE TRUTH ABOUT THIS", "IT ACTUALLY WORKS"];
+
+  function slugify(t){ return t.trim().replace(/\s+/g,' '); }
+  function titleCase(t){ return t.replace(/\w\S*/g, w => w[0].toUpperCase()+w.slice(1)); }
+  function pickN(arr, n){
+    const copy = [...arr]; const out = [];
+    while(out.length < n && copy.length){ const i = Math.floor(Math.random()*copy.length); out.push(copy.splice(i,1)[0]); }
+    return out;
+  }
+
+  function generate(){
+    const raw = document.getElementById('topicInput').value.trim();
+    const topic = raw ? slugify(raw) : "your topic";
+    const topicDisplay = titleCase(topic);
+
+    const titles = pickN(titleTemplates, 10).map(tpl => tpl.replace(/{t}/g, topicDisplay));
+    document.getElementById('titlesOut').innerHTML = titles.map((t,i) => `<li><span class="idx">${String(i+1).padStart(2,'0')}</span>${t}</li>`).join('');
+
+    const desc =
+`Learn everything about ${topic} in this video! We cover the key steps, common mistakes, and practical tips so you can get real results with ${topic} fast.
+
+⏱️ In this video:
+00:00 Intro
+00:30 Why ${topic} matters
+02:00 Step-by-step walkthrough
+06:00 Common mistakes to avoid
+08:00 Final results & recap
+
+👍 If this helped, like the video and subscribe for more content on ${topic} every week.
+
+#${topic.replace(/\s+/g,'')} #youtube #tutorial`;
+    document.getElementById('descOut').textContent = desc;
+
+    const topicTag = '#' + topic.toLowerCase().replace(/[^a-z0-9]+/g,'');
+    document.getElementById('hashOut').innerHTML = [topicTag, ...pickN(hashtagBank, 9)].map(h => `<span>${h}</span>`).join('');
+
+    const keywordVariants = [ topic, `${topic} tutorial`, `${topic} for beginners`, `how to ${topic}`, `${topic} 2026`, `${topic} tips`, `best ${topic}`, `${topic} guide`, `${topic} explained`, `${topic} review` ];
+    document.getElementById('keyOut').innerHTML = keywordVariants.map(k => `<span>${k}</span>`).join('');
+
+    const thumbPrompt =
+`<b>Subject:</b> creator/host related to "${topicDisplay}"
+<b>Action/Pose:</b> ${pickN(thumbActions,1)[0]}
+<b>Facial Expression:</b> ${pickN(thumbExpressions,1)[0]}
+<b>Background:</b> ${pickN(thumbBackgrounds,1)[0]}
+<b>Lighting:</b> high-contrast rim light, dramatic shadows
+<b>Text Overlay (3-4 words):</b> "${pickN(thumbTextOverlays,1)[0]}"
+<b>Text Style:</b> bold sans-serif, thick outline, high contrast
+<b>Color Palette:</b> ${pickN(thumbPalettes,1)[0]}
+<b>Focal Point:</b> subject on left or right third, text on the opposite third
+<b>Aspect Ratio:</b> 1280x720 (16:9)
+<b>Mood:</b> high energy, curiosity-driven, related to ${topic}`;
+    document.getElementById('thumbOut').innerHTML = thumbPrompt;
+
+    document.getElementById('genResults').classList.add('show');
+  }
+
+  document.getElementById('generateBtn').addEventListener('click', generate);
+  document.getElementById('topicInput').addEventListener('keydown', e => { if(e.key === 'Enter') generate(); });
+
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      let text = '';
+      if(target.tagName === 'UL'){
+        text = [...target.children].map(li => li.textContent.replace(/^\d+/,'').trim()).join('\n');
+      } else if(target.classList.contains('tag-cloud') || target.classList.contains('keyword-cloud')){
+        text = [...target.children].map(s => s.textContent).join(' ');
+      } else {
+        text = target.textContent;
+      }
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => btn.textContent = old, 1500);
+      });
+    });
+  });
+</script>
+</body>
+</html>
